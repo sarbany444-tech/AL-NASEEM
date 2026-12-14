@@ -1,0 +1,9 @@
+<!-- Paste inside ios/App/App/Info.plist inside the main <dict> tag -->
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>AL-NASEEM uses your location to calculate accurate local Prayer Times and Qibla direction.</string>
+<key>NSMicrophoneUsageDescription</key>
+<string>AL-NASEEM uses the microphone for Quran Hifz recitation practice and live study classes.</string>
+<key>NSCameraUsageDescription</key>
+<string>AL-NASEEM uses the camera when you choose to broadcast or join video in live study classes.</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>AL-NASEEM accesses your photo library only when you choose an image or video to share.</string>

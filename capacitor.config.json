@@ -1,0 +1,31 @@
+{
+  "appId": "app.alnaseem.islamic",
+  "appName": "AL-NASEEM",
+  "webDir": "www",
+  "server": {
+    "url": "https://ais-dev-fmug44a272at3f5f2mbvnn-768852578776.europe-west1.run.app",
+    "androidScheme": "https",
+    "iosScheme": "https",
+    "cleartext": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#070E1A",
+    "allowsLinkPreview": false
+  },
+  "android": {
+    "backgroundColor": "#070E1A",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1800,
+      "backgroundColor": "#070E1A",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#070E1A"
+    }
+  }
+}
