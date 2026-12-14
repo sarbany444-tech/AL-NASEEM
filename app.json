@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "98646a39-dc1e-4d39-8413-1495e5577b31"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.alnaseem.quran2026",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}
