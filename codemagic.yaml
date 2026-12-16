@@ -37,7 +37,7 @@ workflows:
         script: node -e "let p=fs.readFileSync('ios/App/App.xcodeproj/project.pbxproj','utf8'); p=p.replace(/PRODUCT_BUNDLE_IDENTIFIER = [;]+;/g,'PRODUCT_BUNDLE_IDENTIFIER = com.alnaseem.quran2026;'); fs.writeFileSync('ios/App/App.xcodeproj/project.pbxproj',p);"
           xcode-project use-profiles
       - name: Build ipa for distribution
-        script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --archive-xcargs="SDKROOT=iphoneos" --verbose
+        script: xcode-project use-profiles --export-options-plist /tmp/export_options.plist && xcode-project build-ipa --workspace $XCODE_WORKSPACE --scheme $XCODE_SCHEME --export-options-plist /tmp/export_options.plist --archive-xcargs=SDKROOT=iphoneos --verbose--workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --archive-xcargs="SDKROOT=iphoneos" --verbose
     artifacts:
       - build/ios/ipa/.ipa
     publishing:
