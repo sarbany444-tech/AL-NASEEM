@@ -23,23 +23,24 @@ workflows:
           npm run build --if-present
           rm -rf ios
           npx cap add ios
-          sed -i "" "s/PRODUCT_BUNDLE_IDENTIFIER = .;/PRODUCT_BUNDLE_IDENTIFIER = com.alnaseem.quran2026;/g" ios/App/App.xcodeproj/project.pbxproj
           cd ios/App && pod install
       - name: Set up keychain
         script: keychain initialize
       - name: Fetch or create signing files
         script: |
           echo "$CERTIFICATE_PRIVATE_KEY_B64" | base64 -d > /tmp/ios_key.pem
-          app-store-connect fetch-signing-files com.alnaseem.quran2026 --type IOS_APP_STORE --create --certificate-key=@file:/tmp/ios_key.pem
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          app-store-connect fetch-signing-files com.alnaseem.quran2026 --type IOS_APP_STORE --create --certificate-key=@file:/tmp/ios_key.pem --profiles-dir "$HOME/Library/MobileDevice/Provisioning Profiles"
       - name: Add certificates to keychain
         script: keychain add-certificates
       - name: Set up code signing settings on Xcode project
-        script: node -e "let p=fs.readFileSync('ios/App/App.xcodeproj/project.pbxproj','utf8'); p=p.replace(/PRODUCT_BUNDLE_IDENTIFIER = [;]+;/g,'PRODUCT_BUNDLE_IDENTIFIER = com.alnaseem.quran2026;'); fs.writeFileSync('ios/App/App.xcodeproj/project.pbxproj',p);"
-          xcode-project use-profiles
+        script: |
+          node -e "let p=fs.readFileSync('ios/App/App.xcodeproj/project.pbxproj','utf8'); p=p.replace(/PRODUCT_BUNDLE_IDENTIFIER = [^;]+;/g,'PRODUCT_BUNDLE_IDENTIFIER = com.alnaseem.quran2026;'); fs.writeFileSync('ios/App/App.xcodeproj/project.pbxproj',p);"
+          xcode-project use-profiles --export-options-plist /tmp/export_options.plist
       - name: Build ipa for distribution
-        script: xcode-project use-profiles --export-options-plist /tmp/export_options.plist && xcode-project build-ipa --workspace $XCODE_WORKSPACE --scheme $XCODE_SCHEME --export-options-plist /tmp/export_options.plist --archive-xcargs=SDKROOT=iphoneos --verbose--workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --archive-xcargs="SDKROOT=iphoneos" --verbose
+        script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --export-options-plist /tmp/export_options.plist --archive-xcargs="SDKROOT=iphoneos" --verbose
     artifacts:
-      - build/ios/ipa/.ipa
+      - build/ios/ipa/*.ipa
     publishing:
       app_store_connect:
         auth: integration
