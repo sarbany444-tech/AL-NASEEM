@@ -32,7 +32,7 @@ workflows:
           sed -i "" "s/PRODUCT_BUNDLE_IDENTIFIER = .*;/PRODUCT_BUNDLE_IDENTIFIER = com.alnaseem.quran2026;/g" ios/App/App.xcodeproj/project.pbxproj
           xcode-project use-profiles --project ios/App/App.xcodeproj
       - name: Build ipa for distribution
-        script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --xcargs "-sdk iphoneos -destination generic/platform=iOS SUPPORTED_PLATFORMS=iphoneos" --verbose || xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release archive
+        script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --archive-xcargs="SDKROOT=iphoneos"
     artifacts:
       - build/ios/ipa/*.ipa
     publishing:
